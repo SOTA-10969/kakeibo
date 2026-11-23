@@ -1,4 +1,4 @@
-const CACHE = 'kakeibo-editable-budget-20261108';
+const CACHE = 'kakeibo-card-rules-20261123';
 const ASSETS = [
   './index.html',
   './parent-category-pdf.js?v=20261024b',

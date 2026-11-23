@@ -900,7 +900,8 @@ function getMonthTx(y,m){
     if(tx.type==='expense'&&isKaishuComplete(tx.id)) return false;
     const d=new Date(tx.date);
     return d.getFullYear()===y&&d.getMonth()===m;
-  }).concat(getCardPaymentRows(y,m));
+  // カード明細にも同じルールをかける（立替・回収・積立は収支に入れない）
+  }).concat(getCardPaymentRows(y,m).filter(tx=>!NOT_EXPENSE.includes(tx.category)));
 }
 
 // 差額を考慮した実質支出額を返す
@@ -966,9 +967,12 @@ function renderTatekaeList(){
   const box=document.getElementById('tatekaeBox');
   const el=document.getElementById('tatekaeList');
   if(!box||!el) return;
+  const ym=currentYear+'-'+String(currentMonth+1).padStart(2,'0');
   const items=transactions.filter(t=>{
     if(t.excluded) return false;
     if(!TATEKAE_CATS.includes(t.category)) return false;
+    // カードで立て替えた分は、収支と同じく引き落とし月で表示する
+    if(isCardUsageTransaction(t)&&getCardInvoicePayments(t).length) return !!getConfirmedCardPaymentMonth(t,ym);
     const d=new Date(t.date);
     return d.getFullYear()===currentYear&&d.getMonth()===currentMonth;
   }).sort((a,b)=>new Date(a.date)-new Date(b.date));
