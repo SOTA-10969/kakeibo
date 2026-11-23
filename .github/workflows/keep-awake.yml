@@ -12,7 +12,7 @@ jobs:
       - name: Supabase を起こす
         run: |
           URL="https://qblcbqueyjmoozwbtgie.supabase.co"
-          KEY="$(echo sb_publishable_ZL1meXy... )"   # ← 下の注意を読んで差し替え
+          KEY="sb_publishable_ZL1meXytjmUxypt8Dz54iw_pHGPfszh"   # 公開用キー（アプリ本体と同じ。公開しても問題ない種類）
           code=$(curl -s -o /dev/null -w "%{http_code}" \
             -H "apikey: $KEY" \
             "$URL/rest/v1/transactions?select=id&limit=1")
