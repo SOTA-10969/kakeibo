@@ -2,7 +2,7 @@ name: Keep Supabase awake
 
 on:
   schedule:
-    - cron: "0 3 * * 1,4"   # 毎週 月曜と木曜の 12:00（日本時間）
+    - cron: "0 3 * * *"   # 毎日 12:00（日本時間）。週2回では休止を防げなかったため
   workflow_dispatch:         # 手動でも実行できる
 
 jobs:
